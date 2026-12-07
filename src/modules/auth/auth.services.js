@@ -6,7 +6,6 @@ import { AppDataSource } from "../../config/db.js"
 import { AppError } from "../../utils/AppError.js";
 import  { newId } from '../../utils/id.js';
 import { AuthProvider } from "../../types/authprovider.js";
-import { sendTemplateEmail } from "../../utils/email.utils.js";
 import { generateResetToken } from "../../utils/resetPassword.js";
 import { exchangeCodeForGoogleProfile} from "../Googleoauthservices/google.provider.js";
 import { UserRole } from "../../types/user.js";
