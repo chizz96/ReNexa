@@ -14,7 +14,8 @@ import { UserRole } from "../../types/user.js";
 import { registerTemplete } from "../../view/register.js";
 import { resetPasswordTemplete } from "../../view/passwordreset.js";
 import { forgetPasswordTemplete } from "../../view/forgetpassword.js";
-import { verifyEmailTemplete } from "../../view/verify-email.js";
+import { verifyEmailTemplete } from "../../view/verify-email.js"
+import { sendEmail } from "../../utils/email.utils.js";
 
 
 const userRepo = AppDataSource.getRepository("User")
@@ -268,7 +269,7 @@ export const forgotPassword = async ({ email }) => {
       firstName:user.firstName,
       lastName:user.lastName,
       email:user.email,
-      subject:"Email Verification",
+      subject:"Forgot Password",
       htmlContent:forgetPasswordTemplete(user.firstName, resetUrl)
 
     }
@@ -317,7 +318,7 @@ export const resetPassword = async ({ token, password, confirmPassword }) => {
       firstName:user.firstName,
       lastName:user.lastName,
       email:user.email,
-      subject:"Email Verification",
+      subject:"Reset Password",
       htmlContent:resetPasswordTemplete(user.firstName)
 
     }
