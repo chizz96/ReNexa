@@ -11,6 +11,10 @@ import { generateResetToken } from "../../utils/resetPassword.js";
 import { exchangeCodeForGoogleProfile} from "../Googleoauthservices/google.provider.js";
 import { UserRole } from "../../types/user.js";
 //import  logger  from "../../utils/logger.js";
+import { registerTemplete } from "../../view/register.js";
+import { resetPasswordTemplete } from "../../view/passwordreset.js";
+import { forgetPasswordTemplete } from "../../view/forgetpassword.js";
+import { verifyEmailTemplete } from "../../view/verify-email.js";
 
 
 const userRepo = AppDataSource.getRepository("User")
@@ -71,20 +75,22 @@ export const register = async ({ firstName, lastName, email, password, confirmPa
   );
 
 
-  sendTemplateEmail(email, "Email Verification", "register", {
-    firstName,
-    lastName,
-    otp,
-  });
+    const emailSend = {
+      firstName:user.firstName,
+      lastName:user.lastName,
+      email:user.email,
+      subject:"Email Verification",
+      htmlContent:registerTemplete(user.firstName, user.lastName, user.otp)
+
+    }
+
+    await sendEmail(emailSend)
 
   return {
     user: sanitizeUser(user),
     message: "Registration successful, please verify your email",
   };
-
-
 };
-
 
 
 //function for email verification
@@ -101,10 +107,16 @@ export const verifyEmail = async ({ otp }) => {
 
   await userRepo.update({ id: user.id },{isVerified: true, otp: null, otpExpiry: null,});
 
-  sendTemplateEmail(user.email,"Email Verified Successfully","verify-email",{
-      firstName: user.firstName
+  const emailSend = {
+      firstName:user.firstName,
+      lastName:user.lastName,
+      email:user.email,
+      subject:"Email Success verify",
+      htmlContent: verifyEmailTemplete(user.firstName)
+
     }
-  );
+
+    await sendEmail(emailSend)
 
 
   const tokens = await issueTokens(user);
@@ -169,17 +181,16 @@ export const resendOtp = async ({ email }) => {
     }
   );
 
-  await sendTemplateEmail(
-    user.email,
-    "Your New Verification Code",
-    "resend-otp",
-    {
-      firstName: user.firstName,
-      lastName: user.lastName,
-      otp,
-    }
-  );
+  const emailSend = {
+      firstName:user.firstName,
+      lastName:user.lastName,
+      email:user.email,
+      subject:"Email Verification",
+      htmlContent:registerTemplete(user.firstName, user.lastName, user.otp)
 
+  }
+
+    await sendEmail(emailSend)
   return {
     message: "OTP resent successfully",
   };
@@ -253,10 +264,16 @@ export const forgotPassword = async ({ email }) => {
 
   const resetUrl = `https://renexa.vercel.app/api/auth/reset-password/${resetToken}`;
 
-  sendTemplateEmail(user.email, "Reset Password", "forgetPassword",{
-    firstName:user.firstName,
-    resetUrl,
-  });
+  const emailSend = {
+      firstName:user.firstName,
+      lastName:user.lastName,
+      email:user.email,
+      subject:"Email Verification",
+      htmlContent:forgetPasswordTemplete(user.firstName, resetUrl)
+
+    }
+
+    await sendEmail(emailSend)
 
   return {
     message: "Password reset link sent successfully",
@@ -296,9 +313,16 @@ export const resetPassword = async ({ token, password, confirmPassword }) => {
 
   await userRepo.save(user);
 
-  sendTemplateEmail(user.email, "Password reset successfully", "passwordreset",{
-    firstName: user.firstName
-  });
+  const emailSend = {
+      firstName:user.firstName,
+      lastName:user.lastName,
+      email:user.email,
+      subject:"Email Verification",
+      htmlContent:resetPasswordTemplete(user.firstName)
+
+    }
+
+    await sendEmail(emailSend)
 
   return {
     message: "Password reset successfully",

@@ -1,4 +1,5 @@
-<!DOCTYPE html>
+export const registerTemplete = (firstName, lastName, otp) => {
+    return `<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -85,14 +86,14 @@
         </div>
         <div class="content">
             <div class="greeting">
-                Hi <strong><%= firstName %> <%= lastName %></strong>,
+                Hi <strong>${firstName} ${lastName}</strong>,
             </div>
             <div class="message">
                 Thank you for signing up! We're excited to have you on board. To complete your registration, please verify your email address using the OTP below.
             </div>
             <div class="otp-section">
                 <div style="color: #666; margin-bottom: 10px;">Your Verification Code:</div>
-                <div class="otp-code"><%= otp %></div>
+                <div class="otp-code">${otp}</div>
                 <div class="otp-info">
                     This code is valid for <strong>10 minutes</strong>. Do not share this code with anyone.
                 </div>
@@ -107,4 +108,7 @@
         </div>
     </div>
 </body>
-</html>
+</html>`
+
+}
+

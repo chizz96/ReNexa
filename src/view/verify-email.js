@@ -1,4 +1,5 @@
-<!DOCTYPE html>
+export const verifyEmailTemplete = (firstName)=>{
+    return `<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -99,7 +100,7 @@
                 <div class="success-text">Email Verified!</div>
             </div>
             <div class="message">
-                Hi <strong><%= firstName %></strong>,
+                Hi <strong>${firstName}</strong>,
             </div>
             <div class="message">
                 Congratulations! Your email address has been verified successfully. Your account is now fully activated and ready to use.
@@ -122,3 +123,6 @@
     </div>
 </body>
 </html>
+`
+}
+

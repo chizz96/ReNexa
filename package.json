@@ -5,19 +5,14 @@
   "main": "index.js",
   "scripts": {
     "start": "node src/server.js",
-    "dev": "nodemon src/server.js",
-    "migration:generate": "npx typeorm migration:generate -d src/config/db.js",
-    "migration:run": "npx typeorm migration:run -d src/config/db.js",
-    "migration:revert": "npx typeorm migration:revert -d src/config/db.js",
-    "migration:create": "npx typeorm migration:create -d src/config/db.js",
-    "migration:show": "npx typeorm migration:show -d src/config/db.js"
+    "dev": "nodemon src/server.js"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "module",
   "dependencies": {
-    "@getbrevo/brevo": "^6.0.2",
+    "@getbrevo/brevo": "^6.2.0",
     "bcrypt": "^6.0.0",
     "cloudinary": "^2.10.0",
     "cors": "^2.8.6",
